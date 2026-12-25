@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light mode tokens */
+  --bg-canvas: 248 250 252;
+  --bg-surface: 255 255 255;
+  --bg-surface-subtle: 241 245 249;
+  --bg-surface-elevated: 255 255 255;
+  --border-line: 226 232 240;
+  --text-ink: 15 23 42;
+  --text-ink-muted: 71 85 105;
+  --text-ink-faint: 100 116 139;
+  --color-accent: 14 116 144;
+  --color-accent-hover: 8 145 178;
+}
+
+.dark {
+  /* Dark mode default — crisp SecOps aesthetic */
+  --bg-canvas: 9 13 22;
+  --bg-surface: 15 23 36;
+  --bg-surface-subtle: 22 32 50;
+  --bg-surface-elevated: 27 39 59;
+  --border-line: 39 53 76;
+  --text-ink: 241 245 249;
+  --text-ink-muted: 168 181 200;
+  --text-ink-faint: 118 134 158;
+  --color-accent: 34 211 238;
+  --color-accent-hover: 6 182 212;
+}
+
+@layer base {
+  html {
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    background-color: rgb(var(--bg-canvas));
+    color: rgb(var(--text-ink));
+    min-height: 100vh;
+  }
+}
+
+/* Reusable semantic utility classes */
+.card {
+  @apply bg-surface border border-line rounded-xl shadow-sm;
+}
+
+.input-field {
+  @apply w-full rounded-lg border border-line bg-surface-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 active:bg-cyan-600 text-slate-950 font-semibold px-4 py-2 text-sm transition disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface-subtle hover:bg-surface-elevated text-ink font-medium px-4 py-2 text-sm transition disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-danger {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 hover:bg-red-500 text-white font-medium px-4 py-2 text-sm transition disabled:opacity-50 disabled:cursor-not-allowed;
+}
