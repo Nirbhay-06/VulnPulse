@@ -5,6 +5,7 @@ description = "Risk-based SBOM and supply-chain vulnerability prioritizer API"
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 filterwarnings = [

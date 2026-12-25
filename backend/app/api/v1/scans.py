@@ -313,7 +313,7 @@ def docker_scan(
         raise AppError(
             f"Scanner '{payload.scanner}' is not installed on this server. "
             "Install it or upload a CycloneDX/SPDX SBOM JSON file instead.",
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=422,
             error_code="scanner_unavailable",
         )
 

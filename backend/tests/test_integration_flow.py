@@ -22,7 +22,7 @@ async def test_full_sbom_triage_audit_export_flow(test_env) -> None:
         client.post(
             "/api/v1/setup",
             json={
-                "email": "admin@vulnpulse.local",
+                "email": "admin@vulnpulse.org",
                 "full_name": "Admin User",
                 "password": "StrongPassword123",
             },

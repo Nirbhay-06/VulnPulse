@@ -25,7 +25,7 @@ def test_path_traversal_blocked(test_env) -> None:
     client.post(
         "/api/v1/setup",
         json={
-            "email": "admin@vulnpulse.local",
+            "email": "admin@vulnpulse.org",
             "full_name": "Admin",
             "password": "StrongPassword123",
         },
@@ -44,7 +44,7 @@ def test_oversized_upload_rejected(test_env) -> None:
     client.post(
         "/api/v1/setup",
         json={
-            "email": "admin@vulnpulse.local",
+            "email": "admin@vulnpulse.org",
             "full_name": "Admin",
             "password": "StrongPassword123",
         },

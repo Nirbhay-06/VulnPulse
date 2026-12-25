@@ -18,7 +18,7 @@ def test_first_run_setup_and_permanent_lock(test_env) -> None:
     resp = client.post(
         "/api/v1/setup",
         json={
-            "email": "admin@vulnpulse.local",
+            "email": "admin@vulnpulse.org",
             "full_name": "Root Admin",
             "password": "StrongPassword123",
         },
@@ -30,7 +30,7 @@ def test_first_run_setup_and_permanent_lock(test_env) -> None:
     locked = client.post(
         "/api/v1/setup",
         json={
-            "email": "attacker@vulnpulse.local",
+            "email": "attacker@vulnpulse.org",
             "full_name": "Attacker",
             "password": "AnotherPassword123",
         },
@@ -54,7 +54,7 @@ def test_login_and_rbac_enforcement(test_env) -> None:
     client.post(
         "/api/v1/setup",
         json={
-            "email": "admin@vulnpulse.local",
+            "email": "admin@vulnpulse.org",
             "full_name": "Admin User",
             "password": "StrongPassword123",
         },
@@ -64,7 +64,7 @@ def test_login_and_rbac_enforcement(test_env) -> None:
     create_resp = client.post(
         "/api/v1/users",
         json={
-            "email": "analyst@vulnpulse.local",
+            "email": "analyst@vulnpulse.org",
             "full_name": "Analyst User",
             "password": "AnalystPassword123",
             "role": "analyst",
@@ -79,14 +79,14 @@ def test_login_and_rbac_enforcement(test_env) -> None:
     client.post("/api/v1/auth/logout")
     bad = client.post(
         "/api/v1/auth/login",
-        json={"email": "analyst@vulnpulse.local", "password": "WrongPassword1"},
+        json={"email": "analyst@vulnpulse.org", "password": "WrongPassword1"},
     )
     assert bad.status_code == 401
 
     # Analyst login succeeds
     ok = client.post(
         "/api/v1/auth/login",
-        json={"email": "analyst@vulnpulse.local", "password": "AnalystPassword123"},
+        json={"email": "analyst@vulnpulse.org", "password": "AnalystPassword123"},
     )
     assert ok.status_code == 200
     token = ok.json()["access_token"]
